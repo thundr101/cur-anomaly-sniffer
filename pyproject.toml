@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cur-anomaly-sniffer"
+version = "0.1.0"
+description = "Detect AWS spend anomalies from Cost Explorer / CUR data and ship a digest"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Brian Dixon" }]
+dependencies = [
+    "boto3>=1.34",
+    "python-dateutil>=2.9",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4", "mypy>=1.9"]
+
+[project.scripts]
+cur-anomaly-sniffer = "cur_anomaly_sniffer.cli:main"
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
